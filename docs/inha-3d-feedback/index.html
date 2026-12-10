@@ -50,6 +50,13 @@ h2{margin:0 0 14px;font-size:20px}
 .panel{display:grid;gap:40px}
 .panel[hidden]{display:none}
 .empty{margin:0;color:var(--muted);padding:32px 0}
+/*final-css*/
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px;margin-top:12px}
+.shots img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block;background:var(--bg)}
+.crit{margin:0 0 10px;color:var(--muted);font-size:14px}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px;margin-top:10px}
+.items span{background:var(--key-soft);border-radius:8px;padding:6px 10px;font-size:13.5px;display:flex;justify-content:space-between;gap:6px}
+.items b{font-family:var(--mono);font-size:14px;color:var(--key)}
 .hidden{display:none}
 footer{color:var(--muted);font-size:13px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -117,7 +124,26 @@ footer{color:var(--muted);font-size:13px}
 <footer>기말 발표 전까지 피드백 내용을 반영해 작업을 보완해 주세요.</footer>
 </div>
 <div class="panel" id="panel-final" role="tabpanel" aria-labelledby="tab-final" hidden>
-<p class="empty">기말 발표 점수와 피드백은 아직 등록되지 않았습니다.</p>
+<p class="lead">12월 10일 기말발표 점수와 피드백입니다. 기말점수는 아래 칸에 본인 학번을 입력하면 확인할 수 있고, 피드백은 자기 이름을 눌러 확인하세요.</p>
+<section class="lookup">
+<h2>기말점수 확인</h2>
+<p class="crit">평가항목: 아이디어/기획 · 스토리 · 아트웍 · 기술구현 · 완성도 (항목당 20점, 100점 만점)</p>
+<form id="ff" autocomplete="off">
+<input id="fsid" class="search" inputmode="numeric" maxlength="8" placeholder="학번 8자리" aria-label="학번 8자리">
+<button type="submit" id="fbtn">확인</button>
+</form>
+<div id="fres" class="sres" aria-live="polite"></div>
+</section>
+<section>
+<h2>학생별 피드백</h2>
+<nav class="jump"><a href="#f3548">김채영</a><a href="#f5337">노수경</a><a href="#f3395">윤성진</a></nav>
+</section>
+<section class="cards">
+<article class="card" id="f3548"><header><span class="n">01</span><h3>김채영</h3></header><div class="shots"><a href="final/12213548-v.jpg" target="_blank" rel="noopener"><img src="final/12213548-v.jpg" alt="김채영 기말 작업 이미지" loading="lazy"></a><a href="final/12213548-8.jpg" target="_blank" rel="noopener"><img src="final/12213548-8.jpg" alt="김채영 기말 작업 이미지" loading="lazy"></a><a href="final/12213548-4.jpg" target="_blank" rel="noopener"><img src="final/12213548-4.jpg" alt="김채영 기말 작업 이미지" loading="lazy"></a></div><p>헬로키티 콘텐츠, AI 모델링을 잘 활용함. 헬로키티 캐릭터 구현을 잘하였음. 프리미어, 마야, AI를 적절히 잘 활용하였음. 콘텐츠 길이가 짧아서 아쉬움. 렌더링은 추가할 예정임. 헬로키티와 의자 움직임이 조금 어색했음.</p></article>
+<article class="card" id="f5337"><header><span class="n">02</span><h3>노수경</h3></header><div class="shots"><a href="final/12215337-7.jpg" target="_blank" rel="noopener"><img src="final/12215337-7.jpg" alt="노수경 기말 작업 이미지" loading="lazy"></a><a href="final/12215337-8.jpg" target="_blank" rel="noopener"><img src="final/12215337-8.jpg" alt="노수경 기말 작업 이미지" loading="lazy"></a><a href="final/12215337-5.jpg" target="_blank" rel="noopener"><img src="final/12215337-5.jpg" alt="노수경 기말 작업 이미지" loading="lazy"></a></div><p>마인크래프트 크리스마스 트리, 오브젝트를 풍성하게 올리고, 이전보다 완성도가 올라감. 마인크래프트 특유의 퀄리티 한계를 애니메이션과 카메라로 커버를 하면 좋을 것 같음.</p></article>
+<article class="card" id="f3395"><header><span class="n">29</span><h3>윤성진</h3></header><div class="shots"><a href="final/12213395-5.jpg" target="_blank" rel="noopener"><img src="final/12213395-5.jpg" alt="윤성진 기말 작업 이미지" loading="lazy"></a><a href="final/12213395-7.jpg" target="_blank" rel="noopener"><img src="final/12213395-7.jpg" alt="윤성진 기말 작업 이미지" loading="lazy"></a><a href="final/12213395-9.jpg" target="_blank" rel="noopener"><img src="final/12213395-9.jpg" alt="윤성진 기말 작업 이미지" loading="lazy"></a></div><p>카툰 캐릭터와 배경 사용. 카툰 캐릭터와 중세 느낌의 배경 제작을 잘했음. 캐릭터 퀄리티가 잘 나옴, 배경 퀄리티도 잘 나온 편임. 꼬리 움직임이 조금 부자연스러운 것이 아쉬움이 있음. 치마가 뚫려 보이는 부분 등 보완하면 좋을 것 같음.</p></article>
+</section>
+<script type="application/json" id="fvault">{"salt":"WgAlTtxfCW+QEDT+8dvCnQ==","iter":300000,"v":{"0784bc0e6c8e3027":"/eA5T0V8qxJZp8NE.8Sn6YVJK7v5VGHyNXa6dTEAafxfHvsj8t1Uap0RkBjYhfXe5OI+b2jro234PfDSQOw==","4fcc1b4c6e437aa0":"UKyFF1ZvXcrVq5KI.GkYQ/m08EVJhxrT4BvJ/Zv9bxzRBCJnmvVlkiu/XTLGyqhWcVsmAUhZu5lyj4D2+xw==","8a875158722c9ef4":"Nj1fiNNRaJfKEMym.gz32oX915WH5yZiixj/gVyoab+MLg9ggdyBfkJtNWuoms6HgiTkVyqhA50Lp9GQuzg=="},"items":["아이디어/기획","스토리","아트웍","기술구현","완성도"]}</script>
 </div>
 </div>
 <script>
@@ -160,6 +186,33 @@ var tabs=[["tab-mid","panel-mid",""],["tab-final","panel-final","final"]];
 function show(h){tabs.forEach(function(t){var on=t[2]===h;document.getElementById(t[0]).setAttribute("aria-selected",on);document.getElementById(t[1]).hidden=!on})}
 tabs.forEach(function(t){document.getElementById(t[0]).addEventListener("click",function(){show(t[2]);history.replaceState(null,"",t[2]?"#"+t[2]:location.pathname)})});
 show(location.hash==="#final"?"final":"");
+})();
+</script>
+<script>/*final-js*/
+(function(){
+var V=JSON.parse(document.getElementById("fvault").textContent);
+function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function hex(u){return Array.prototype.map.call(u,function(x){return("0"+x.toString(16)).slice(-2)}).join("")}
+var f=document.getElementById("ff"),inp=document.getElementById("fsid"),btn=document.getElementById("fbtn"),out=document.getElementById("fres");
+f.addEventListener("submit",async function(e){
+  e.preventDefault();V=JSON.parse(document.getElementById("fvault").textContent);
+  var sid=inp.value.replace(/\D/g,"");out.className="sres";out.textContent="";
+  if(sid.length!==8){out.className="sres err";out.textContent="학번 8자리를 숫자로 입력해 주세요.";return}
+  btn.disabled=true;out.textContent="확인 중…";
+  try{
+    var base=await crypto.subtle.importKey("raw",new TextEncoder().encode(sid),"PBKDF2",false,["deriveBits"]);
+    var bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:b64(V.salt),iterations:V.iter,hash:"SHA-256"},base,512));
+    var rec=V.v[hex(bits.slice(32,40))];
+    if(!rec){out.className="sres err";out.textContent="아직 등록된 기말점수가 없거나 학번이 맞지 않습니다.";return}
+    var parts=rec.split(".");
+    var key=await crypto.subtle.importKey("raw",bits.slice(0,32),"AES-GCM",false,["decrypt"]);
+    var d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(parts[0])},key,b64(parts[1]))));
+    out.textContent="";var line=document.createElement("p");line.style.margin="0";
+    line.appendChild(document.createTextNode(d.n+" 학생의 기말점수 "));var s=document.createElement("b");s.textContent=d.s;line.appendChild(s);line.appendChild(document.createTextNode("점 / 100점"));out.appendChild(line);
+    if(d.i){var g=document.createElement("div");g.className="items";V.items.forEach(function(name,k){var c=document.createElement("span");c.textContent=name;var b=document.createElement("b");b.textContent=d.i[k];c.appendChild(b);g.appendChild(c)});out.appendChild(g)}
+  }catch(err){out.className="sres err";out.textContent="확인하지 못했습니다. 잠시 후 다시 시도해 주세요."}
+  finally{btn.disabled=false}
+});
 })();
 </script>
 </body>

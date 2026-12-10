@@ -76,6 +76,17 @@ footer{color:var(--muted);font-size:13px}
 <div class="eyebrow">인하대학교 · 2026학년도 2학기</div>
 <h1>고급3D애니메이션 발표 피드백</h1>
 </header>
+<!--lookup-->
+<section class="lookup" id="lookup">
+<h2>내 점수 확인</h2>
+<p class="crit">본인 학번을 입력하면 중간·기말 발표 점수를 확인할 수 있습니다.</p>
+<form id="lkf" autocomplete="off">
+<input id="lksid" class="search" inputmode="numeric" maxlength="8" placeholder="학번 8자리" aria-label="학번 8자리">
+<button type="submit" id="lkbtn">확인</button>
+</form>
+<div id="lkres" class="sres" aria-live="polite"></div>
+</section>
+<!--/lookup-->
 <nav class="tabs" role="tablist" aria-label="발표 구분">
 <button type="button" role="tab" id="tab-mid" aria-controls="panel-mid" aria-selected="true">중간 발표</button>
 <button type="button" role="tab" id="tab-final" aria-controls="panel-final" aria-selected="false">기말 발표</button>
@@ -156,6 +167,45 @@ var tabs=[["tab-mid","panel-mid",""],["tab-final","panel-final","final"]];
 function show(h){tabs.forEach(function(t){var on=t[2]===h;document.getElementById(t[0]).setAttribute("aria-selected",on);document.getElementById(t[1]).hidden=!on})}
 tabs.forEach(function(t){document.getElementById(t[0]).addEventListener("click",function(){show(t[2]);history.replaceState(null,"",t[2]?"#"+t[2]:location.pathname)})});
 show(location.hash==="#final"?"final":"");
+})();
+</script>
+<script>/*lookup-js*/
+(function(){
+var vaults=null;
+function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function hex(u){return Array.prototype.map.call(u,function(x){return("0"+x.toString(16)).slice(-2)}).join("")}
+async function load(){
+  if(vaults)return vaults;
+  var r=await fetch("../inha-3d-score/",{cache:"no-cache"});if(!r.ok)throw new Error("load");
+  var t=await r.text();
+  var m=t.match(/var V=(\{[\s\S]*?\}\});/);
+  var d=new DOMParser().parseFromString(t,"text/html").getElementById("fvault");
+  vaults={mid:JSON.parse(m[1]),fin:JSON.parse(d.textContent)};return vaults;
+}
+async function open(V,sid){
+  var base=await crypto.subtle.importKey("raw",new TextEncoder().encode(sid),"PBKDF2",false,["deriveBits"]);
+  var bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:b64(V.salt),iterations:V.iter,hash:"SHA-256"},base,512));
+  var rec=V.v[hex(bits.slice(32,40))];if(!rec)return null;
+  var parts=rec.split(".");
+  var key=await crypto.subtle.importKey("raw",bits.slice(0,32),"AES-GCM",false,["decrypt"]);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(parts[0])},key,b64(parts[1]))));
+}
+function line(label,val){var p=document.createElement("p");p.style.margin="0";p.appendChild(document.createTextNode(label+" "));if(val==null){p.appendChild(document.createTextNode("아직 등록 전입니다."))}else{var s=document.createElement("b");s.textContent=val;p.appendChild(s);p.appendChild(document.createTextNode("점 / 100점"))}return p}
+var f=document.getElementById("lkf"),inp=document.getElementById("lksid"),btn=document.getElementById("lkbtn"),out=document.getElementById("lkres");
+f.addEventListener("submit",async function(e){
+  e.preventDefault();
+  var sid=inp.value.replace(/\D/g,"");out.className="sres";out.textContent="";
+  if(sid.length!==8){out.className="sres err";out.textContent="학번 8자리를 숫자로 입력해 주세요.";return}
+  btn.disabled=true;out.textContent="확인 중…";
+  try{
+    var v=await load();var m=await open(v.mid,sid),fn=await open(v.fin,sid);
+    if(!m&&!fn){out.className="sres err";out.textContent="일치하는 학번이 없습니다. 다시 확인해 주세요.";return}
+    out.textContent="";var who=document.createElement("p");who.style.margin="0 0 2px";who.textContent=(m||fn).n+" 학생";out.appendChild(who);
+    out.appendChild(line("중간 발표",m?m.s:null));out.appendChild(line("기말 발표",fn?fn.s:null));
+    if(fn&&fn.i){var g=document.createElement("div");g.className="items";v.fin.items.forEach(function(name,k){var c=document.createElement("span");c.textContent=name;var b=document.createElement("b");b.textContent=fn.i[k];c.appendChild(b);g.appendChild(c)});out.appendChild(g)}
+  }catch(err){out.className="sres err";out.textContent="확인하지 못했습니다. 잠시 후 다시 시도해 주세요."}
+  finally{btn.disabled=false}
+});
 })();
 </script>
 </body>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>고급3D애니메이션 중간발표 점수·피드백</title>
+<title>고급3D애니메이션 발표 점수·피드백</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 :root{--bg:#f2f4f7;--surface:#fff;--fg:#151a22;--muted:#5a6475;--line:#d8dde6;--key:#2c4fb8;--key-soft:#e6ecfa;--warm:#b5552a;--warm-soft:#fbeee6;
@@ -43,6 +43,13 @@ h2{margin:0 0 14px;font-size:20px}
 .sres{margin:12px 0 0;min-height:1.7em}
 .sres b{font-family:var(--mono);font-size:26px;color:var(--key)}
 .sres.err{color:var(--warm)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button{font:inherit;font-size:16px;font-weight:500;padding:10px 16px;border:none;border-bottom:2px solid transparent;background:none;color:var(--muted);cursor:pointer;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--key);border-bottom-color:var(--key)}
+.tabs button:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+.panel{display:grid;gap:40px}
+.panel[hidden]{display:none}
+.empty{margin:0;color:var(--muted);padding:32px 0}
 .hidden{display:none}
 footer{color:var(--muted);font-size:13px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -51,10 +58,15 @@ footer{color:var(--muted);font-size:13px}
 <body>
 <div class="wrap">
 <header class="top">
-<div class="eyebrow">인하대학교 · 2026학년도 2학기 · 8주차</div>
-<h1>고급3D애니메이션 중간발표 점수·피드백</h1>
-<p class="lead">10월 22일 중간발표 중간점수와 피드백입니다. 중간점수는 아래 칸에 본인 학번을 입력하면 확인할 수 있고, 피드백은 자기 이름을 눌러 확인하세요.</p>
+<div class="eyebrow">인하대학교 · 2026학년도 2학기</div>
+<h1>고급3D애니메이션 발표 점수·피드백</h1>
 </header>
+<nav class="tabs" role="tablist" aria-label="발표 구분">
+<button type="button" role="tab" id="tab-mid" aria-controls="panel-mid" aria-selected="true">중간 발표</button>
+<button type="button" role="tab" id="tab-final" aria-controls="panel-final" aria-selected="false">기말 발표</button>
+</nav>
+<div class="panel" id="panel-mid" role="tabpanel" aria-labelledby="tab-mid">
+<p class="lead">10월 22일 중간발표 중간점수와 피드백입니다. 중간점수는 아래 칸에 본인 학번을 입력하면 확인할 수 있고, 피드백은 자기 이름을 눌러 확인하세요.</p>
 <section class="lookup">
 <h2>중간점수 확인</h2>
 <form id="sf" autocomplete="off">
@@ -104,6 +116,10 @@ footer{color:var(--muted);font-size:13px}
 </section>
 <footer>기말 발표 전까지 피드백 내용을 반영해 작업을 보완해 주세요.</footer>
 </div>
+<div class="panel" id="panel-final" role="tabpanel" aria-labelledby="tab-final" hidden>
+<p class="empty">기말 발표 점수와 피드백은 아직 등록되지 않았습니다.</p>
+</div>
+</div>
 <script>
 document.getElementById("q").addEventListener("input",function(){
   var q=this.value.trim();
@@ -136,6 +152,14 @@ f.addEventListener("submit",async function(e){
   }catch(err){out.className="sres err";out.textContent="확인하지 못했습니다. 잠시 후 다시 시도해 주세요."}
   finally{btn.disabled=false}
 });
+})();
+</script>
+<script>
+(function(){
+var tabs=[["tab-mid","panel-mid",""],["tab-final","panel-final","final"]];
+function show(h){tabs.forEach(function(t){var on=t[2]===h;document.getElementById(t[0]).setAttribute("aria-selected",on);document.getElementById(t[1]).hidden=!on})}
+tabs.forEach(function(t){document.getElementById(t[0]).addEventListener("click",function(){show(t[2]);history.replaceState(null,"",t[2]?"#"+t[2]:location.pathname)})});
+show(location.hash==="#final"?"final":"");
 })();
 </script>
 </body>
